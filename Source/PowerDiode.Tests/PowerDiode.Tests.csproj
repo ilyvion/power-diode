@@ -1,6 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
     <PropertyGroup>
-        <UseLaboratory>true</UseLaboratory>
         <RootNamespace>PowerDiode.Tests</RootNamespace>
         <AssemblyName>PowerDiode.Tests</AssemblyName>
     </PropertyGroup>

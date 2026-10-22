@@ -144,7 +144,7 @@ internal sealed class CompPowerDiodeFeedScribeTests
         var xml = reader.ReadToEnd();
         const string FieldsPattern =
             @"<(operatingMode|reservePercent|overflowThresholdPercent|topUpThresholdPercent)>[^<]*</\1>";
-        Expect.AreEqual(4, Regex.Matches(xml, FieldsPattern).Count, "fields in the save");
+        Expect.AreEqual(4, Regex.Count(xml, FieldsPattern), "fields in the save");
         using var edited = new MemoryStream(
             Encoding.UTF8.GetBytes(Regex.Replace(xml, FieldsPattern, ""))
         );

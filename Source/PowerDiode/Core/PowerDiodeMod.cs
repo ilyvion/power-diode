@@ -8,7 +8,7 @@ internal partial class PowerDiodeMod
 
     partial void Construct()
     {
-        new Harmony(Constants.Id).PatchAll(Assembly.GetExecutingAssembly());
+        _ = PatchAll(Constants.Id);
         Settings = GetSettings<Settings>();
     }
 

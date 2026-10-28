@@ -4,6 +4,6 @@
         <defName>PowerDiode_VersionCheck</defName>
         <modName>Power Diode</modName>
         <majorVersion>0</majorVersion>
-        <minorVersion>26</minorVersion>
+        <minorVersion>27</minorVersion>
     </ilyvion.Laboratory.VersionCheckDef>
 </Defs>

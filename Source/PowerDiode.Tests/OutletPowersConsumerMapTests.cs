@@ -24,8 +24,8 @@ internal sealed class OutletPowersConsumerMapTests
     {
         previousTimeSpeed = Find.TickManager.CurTimeSpeed;
         Find.TickManager.CurTimeSpeed = TimeSpeed.Paused;
-        previousMinWattage = PowerDiodeMod.Settings.MinWattage;
-        previousMaxWattage = PowerDiodeMod.Settings.MaxWattage;
+        previousMinWattage = PowerDiodeMod.Settings.MinWattage.Value;
+        previousMaxWattage = PowerDiodeMod.Settings.MaxWattage.Value;
     }
 
     [TearDown]
@@ -40,8 +40,8 @@ internal sealed class OutletPowersConsumerMapTests
         }
         spawned.Clear();
         Find.TickManager.CurTimeSpeed = previousTimeSpeed;
-        PowerDiodeMod.Settings.MinWattage = previousMinWattage;
-        PowerDiodeMod.Settings.MaxWattage = previousMaxWattage;
+        PowerDiodeMod.Settings.MinWattage.Value = previousMinWattage;
+        PowerDiodeMod.Settings.MaxWattage.Value = previousMaxWattage;
     }
 
     private T Spawn<T>(string defName, IntVec3 cell, ThingDef? stuff = null)
@@ -305,7 +305,7 @@ internal sealed class OutletPowersConsumerMapTests
     [Test]
     public IEnumerator CapCoveringOneOfTwoLampsRunsOneSteadily()
     {
-        PowerDiodeMod.Settings.MinWattage = 0f;
+        PowerDiodeMod.Settings.MinWattage.Value = 0f;
         var (_, feed) = SpawnDiode("PowerDiode_FeedNode");
         var firstLampPower = SpawnSwitchedOffLamp(Origin + (IntVec3.East * 7));
         var secondLampPower = SpawnSwitchedOffLamp(Origin + (IntVec3.East * 7) + IntVec3.North);

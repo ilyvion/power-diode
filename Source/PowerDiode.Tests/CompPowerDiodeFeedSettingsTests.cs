@@ -22,12 +22,12 @@ internal sealed class CompPowerDiodeFeedSettingsTests
     public static void TargetWattsIsClampedToSettingsRange()
     {
         var settings = PowerDiodeMod.Settings;
-        var originalMin = settings.MinWattage;
-        var originalMax = settings.MaxWattage;
+        var originalMin = settings.MinWattage.Value;
+        var originalMax = settings.MaxWattage.Value;
         try
         {
-            settings.MinWattage = 100f;
-            settings.MaxWattage = 200f;
+            settings.MinWattage.Value = 100f;
+            settings.MaxWattage.Value = 200f;
             var feed = MakeFeedComp();
 
             feed.TargetWatts = 50f;
@@ -38,8 +38,8 @@ internal sealed class CompPowerDiodeFeedSettingsTests
         }
         finally
         {
-            settings.MinWattage = originalMin;
-            settings.MaxWattage = originalMax;
+            settings.MinWattage.Value = originalMin;
+            settings.MaxWattage.Value = originalMax;
         }
     }
 
@@ -47,12 +47,12 @@ internal sealed class CompPowerDiodeFeedSettingsTests
     public static void ReserveWattDaysIsClampedToSettingsRange()
     {
         var settings = PowerDiodeMod.Settings;
-        var originalMin = settings.MinReserveWattDays;
-        var originalMax = settings.MaxReserveWattDays;
+        var originalMin = settings.MinReserveWattDays.Value;
+        var originalMax = settings.MaxReserveWattDays.Value;
         try
         {
-            settings.MinReserveWattDays = 20f;
-            settings.MaxReserveWattDays = 300f;
+            settings.MinReserveWattDays.Value = 20f;
+            settings.MaxReserveWattDays.Value = 300f;
             var feed = MakeFeedComp();
 
             feed.ReserveWattDays = 5f;
@@ -63,8 +63,8 @@ internal sealed class CompPowerDiodeFeedSettingsTests
         }
         finally
         {
-            settings.MinReserveWattDays = originalMin;
-            settings.MaxReserveWattDays = originalMax;
+            settings.MinReserveWattDays.Value = originalMin;
+            settings.MaxReserveWattDays.Value = originalMax;
         }
     }
 

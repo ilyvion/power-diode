@@ -36,8 +36,8 @@ internal class CompPowerDiodeFeed : ThingComp
         set =>
             targetWatts = Mathf.Clamp(
                 value,
-                PowerDiodeMod.Settings.MinWattage,
-                PowerDiodeMod.Settings.MaxWattage
+                PowerDiodeMod.Settings.MinWattage.Value,
+                PowerDiodeMod.Settings.MaxWattage.Value
             );
     }
 
@@ -51,8 +51,8 @@ internal class CompPowerDiodeFeed : ThingComp
         set =>
             reserveWattDays = Mathf.Clamp(
                 value,
-                PowerDiodeMod.Settings.MinReserveWattDays,
-                PowerDiodeMod.Settings.MaxReserveWattDays
+                PowerDiodeMod.Settings.MinReserveWattDays.Value,
+                PowerDiodeMod.Settings.MaxReserveWattDays.Value
             );
     }
 
@@ -162,8 +162,8 @@ internal class CompPowerDiodeFeed : ThingComp
     public override void Initialize(CompProperties props)
     {
         base.Initialize(props);
-        targetWatts = PowerDiodeMod.Settings.MaxWattage;
-        reserveWattDays = PowerDiodeMod.Settings.MinReserveWattDays;
+        targetWatts = PowerDiodeMod.Settings.MaxWattage.Value;
+        reserveWattDays = PowerDiodeMod.Settings.MinReserveWattDays.Value;
         reservePercent = DefaultReservePercent;
         overflowThresholdPercent = DefaultOverflowThresholdPercent;
         topUpThresholdPercent = DefaultTopUpThresholdPercent;
@@ -185,13 +185,13 @@ internal class CompPowerDiodeFeed : ThingComp
         Scribe_Values.Look(
             ref targetWatts,
             "targetWatts",
-            PowerDiodeMod.Settings.MaxWattage,
+            PowerDiodeMod.Settings.MaxWattage.Value,
             forceSave: true
         );
         Scribe_Values.Look(
             ref reserveWattDays,
             "reserveWattDays",
-            PowerDiodeMod.Settings.MinReserveWattDays,
+            PowerDiodeMod.Settings.MinReserveWattDays.Value,
             forceSave: true
         );
         Scribe_Values.Look(ref reservePercent, "reservePercent", DefaultReservePercent);

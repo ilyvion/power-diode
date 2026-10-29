@@ -15,10 +15,10 @@ internal sealed class SliderGizmoVisibilityTests
     public void SaveSettings()
     {
         var settings = PowerDiodeMod.Settings;
-        originalMinWattage = settings.MinWattage;
-        originalMaxWattage = settings.MaxWattage;
-        originalMinReserve = settings.MinReserveWattDays;
-        originalMaxReserve = settings.MaxReserveWattDays;
+        originalMinWattage = settings.MinWattage.Value;
+        originalMaxWattage = settings.MaxWattage.Value;
+        originalMinReserve = settings.MinReserveWattDays.Value;
+        originalMaxReserve = settings.MaxReserveWattDays.Value;
         originalReserveIsPercentage = settings.ReserveIsPercentage;
     }
 
@@ -26,10 +26,10 @@ internal sealed class SliderGizmoVisibilityTests
     public void RestoreSettings()
     {
         var settings = PowerDiodeMod.Settings;
-        settings.MinWattage = originalMinWattage;
-        settings.MaxWattage = originalMaxWattage;
-        settings.MinReserveWattDays = originalMinReserve;
-        settings.MaxReserveWattDays = originalMaxReserve;
+        settings.MinWattage.Value = originalMinWattage;
+        settings.MaxWattage.Value = originalMaxWattage;
+        settings.MinReserveWattDays.Value = originalMinReserve;
+        settings.MaxReserveWattDays.Value = originalMaxReserve;
         settings.ReserveIsPercentage = originalReserveIsPercentage;
     }
 
@@ -57,12 +57,12 @@ internal sealed class SliderGizmoVisibilityTests
         var settings = PowerDiodeMod.Settings;
         var feed = MakePairedFeedComp();
 
-        settings.MinWattage = 0f;
-        settings.MaxWattage = 5000f;
+        settings.MinWattage.Value = 0f;
+        settings.MaxWattage.Value = 5000f;
         Expect.IsTrue(feed.CompGetGizmosExtra().OfType<Gizmo_SetDiodeWattage>().Any());
 
-        settings.MinWattage = 1000f;
-        settings.MaxWattage = 1000f;
+        settings.MinWattage.Value = 1000f;
+        settings.MaxWattage.Value = 1000f;
         Expect.IsFalse(feed.CompGetGizmosExtra().OfType<Gizmo_SetDiodeWattage>().Any());
     }
 
@@ -74,12 +74,12 @@ internal sealed class SliderGizmoVisibilityTests
         feed.OperatingMode = PowerDiodeOperatingMode.OneWayValve;
         settings.ReserveIsPercentage = false;
 
-        settings.MinReserveWattDays = 10f;
-        settings.MaxReserveWattDays = 500f;
+        settings.MinReserveWattDays.Value = 10f;
+        settings.MaxReserveWattDays.Value = 500f;
         Expect.IsTrue(feed.CompGetGizmosExtra().OfType<Gizmo_SetDiodeReserve>().Any());
 
-        settings.MinReserveWattDays = 50f;
-        settings.MaxReserveWattDays = 50f;
+        settings.MinReserveWattDays.Value = 50f;
+        settings.MaxReserveWattDays.Value = 50f;
         Expect.IsFalse(feed.CompGetGizmosExtra().OfType<Gizmo_SetDiodeReserve>().Any());
     }
 
@@ -90,8 +90,8 @@ internal sealed class SliderGizmoVisibilityTests
         var feed = MakePairedFeedComp();
         feed.OperatingMode = PowerDiodeOperatingMode.OneWayValve;
         settings.ReserveIsPercentage = true;
-        settings.MinReserveWattDays = 50f;
-        settings.MaxReserveWattDays = 50f;
+        settings.MinReserveWattDays.Value = 50f;
+        settings.MaxReserveWattDays.Value = 50f;
 
         Expect.IsTrue(feed.CompGetGizmosExtra().OfType<Gizmo_SetDiodeReserve>().Any());
     }

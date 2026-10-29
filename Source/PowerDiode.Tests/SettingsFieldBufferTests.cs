@@ -6,29 +6,22 @@ namespace PowerDiode.Tests;
 internal sealed class SettingsFieldBufferTests
 {
     // Regression guard: the settings window's text fields used to keep showing the default values
-    // after a restart, since a non-null buffer is never refreshed from the loaded value.
+    // after a restart.
     [Test]
-    public static void LoadingSettingsClearsTheTextFieldBuffers()
+    public static void LoadingSettingsRefreshesTheTextFields()
     {
-        Settings.minWattageBuffer = "0";
-        Settings.maxWattageBuffer = "5000";
-        Settings.minReserveWattDaysBuffer = "10";
-        Settings.maxReserveWattDaysBuffer = "500";
-
-        var saved = new Settings
-        {
-            MinWattage = 100f,
-            MaxWattage = 3000f,
-            MinReserveWattDays = 20f,
-            MaxReserveWattDays = 400f,
-        };
+        var saved = SettingsScribeTests.NonDefaultSettings();
         var loaded = new Settings();
+        _ = loaded.MaxWattage.Buffer;
+
         ScribeRoundTrip.Load(ScribeRoundTrip.Save(saved), loaded);
 
-        Expect.AreEqual(3000f, loaded.MaxWattage);
-        Expect.IsNull(Settings.minWattageBuffer);
-        Expect.IsNull(Settings.maxWattageBuffer);
-        Expect.IsNull(Settings.minReserveWattDaysBuffer);
-        Expect.IsNull(Settings.maxReserveWattDaysBuffer);
+        Expect.AreEqual(100f.ToString(CultureInfo.CurrentCulture), loaded.MinWattage.Buffer);
+        Expect.AreEqual(3000f.ToString(CultureInfo.CurrentCulture), loaded.MaxWattage.Buffer);
+        Expect.AreEqual(20f.ToString(CultureInfo.CurrentCulture), loaded.MinReserveWattDays.Buffer);
+        Expect.AreEqual(
+            400f.ToString(CultureInfo.CurrentCulture),
+            loaded.MaxReserveWattDays.Buffer
+        );
     }
 }

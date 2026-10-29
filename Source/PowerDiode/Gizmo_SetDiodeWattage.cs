@@ -4,8 +4,8 @@ internal class Gizmo_SetDiodeWattage : Gizmo_Slider
 {
     private readonly CompPowerDiodeFeed feed;
 
-    private static float MinWatts => PowerDiodeMod.Settings.MinWattage;
-    private static float MaxWatts => PowerDiodeMod.Settings.MaxWattage;
+    private static float MinWatts => PowerDiodeMod.Settings.MinWattage.Value;
+    private static float MaxWatts => PowerDiodeMod.Settings.MaxWattage.Value;
 
     internal static bool IsShown => DiodeSliderMath.HasRange(MinWatts, MaxWatts);
 

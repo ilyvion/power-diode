@@ -10,46 +10,42 @@ internal sealed class SettingsScribeTests
         public void ExposeData() { }
     }
 
+    internal static Settings NonDefaultSettings()
+    {
+        var settings = new Settings { ReserveIsPercentage = true };
+        settings.MinWattage.Value = 100f;
+        settings.MaxWattage.Value = 3000f;
+        settings.MinReserveWattDays.Value = 20f;
+        settings.MaxReserveWattDays.Value = 400f;
+        return settings;
+    }
+
     [Test]
     public static void EveryFieldSurvivesARoundTrip()
     {
-        var saved = new Settings
-        {
-            MinWattage = 100f,
-            MaxWattage = 3000f,
-            MinReserveWattDays = 20f,
-            MaxReserveWattDays = 400f,
-            ReserveIsPercentage = true,
-        };
+        var saved = NonDefaultSettings();
         var loaded = new Settings();
 
         ScribeRoundTrip.Load(ScribeRoundTrip.Save(saved), loaded);
 
-        Expect.AreEqual(100f, loaded.MinWattage);
-        Expect.AreEqual(3000f, loaded.MaxWattage);
-        Expect.AreEqual(20f, loaded.MinReserveWattDays);
-        Expect.AreEqual(400f, loaded.MaxReserveWattDays);
+        Expect.AreEqual(100f, loaded.MinWattage.Value);
+        Expect.AreEqual(3000f, loaded.MaxWattage.Value);
+        Expect.AreEqual(20f, loaded.MinReserveWattDays.Value);
+        Expect.AreEqual(400f, loaded.MaxReserveWattDays.Value);
         Expect.IsTrue(loaded.ReserveIsPercentage);
     }
 
     [Test]
     public static void AnEmptySaveLoadsTheDefaults()
     {
-        var loaded = new Settings
-        {
-            MinWattage = 100f,
-            MaxWattage = 3000f,
-            MinReserveWattDays = 20f,
-            MaxReserveWattDays = 400f,
-            ReserveIsPercentage = true,
-        };
+        var loaded = NonDefaultSettings();
 
         ScribeRoundTrip.Load(ScribeRoundTrip.Save(new Empty()), loaded);
 
-        Expect.AreEqual(Settings.DefaultMinWattage, loaded.MinWattage);
-        Expect.AreEqual(Settings.DefaultMaxWattage, loaded.MaxWattage);
-        Expect.AreEqual(Settings.DefaultMinReserveWattDays, loaded.MinReserveWattDays);
-        Expect.AreEqual(Settings.DefaultMaxReserveWattDays, loaded.MaxReserveWattDays);
+        Expect.AreEqual(Settings.DefaultMinWattage, loaded.MinWattage.Value);
+        Expect.AreEqual(Settings.DefaultMaxWattage, loaded.MaxWattage.Value);
+        Expect.AreEqual(Settings.DefaultMinReserveWattDays, loaded.MinReserveWattDays.Value);
+        Expect.AreEqual(Settings.DefaultMaxReserveWattDays, loaded.MaxReserveWattDays.Value);
         Expect.IsFalse(loaded.ReserveIsPercentage);
     }
 }

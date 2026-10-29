@@ -154,10 +154,10 @@ internal sealed class MinifiedDiodeMapTests
         var newIntake = Spawn("PowerDiode_DrawNode", Origin + (IntVec3.East * 4));
         var feed = outlet.GetComp<CompPowerDiodeFeed>();
         var settings = PowerDiodeMod.Settings;
-        feed.TargetWatts = Mathf.Lerp(settings.MinWattage, settings.MaxWattage, 0.5f);
+        feed.TargetWatts = Mathf.Lerp(settings.MinWattage.Value, settings.MaxWattage.Value, 0.5f);
         feed.ReserveWattDays = Mathf.Lerp(
-            settings.MinReserveWattDays,
-            settings.MaxReserveWattDays,
+            settings.MinReserveWattDays.Value,
+            settings.MaxReserveWattDays.Value,
             0.5f
         );
         feed.ReservePercent = 42f;
@@ -301,8 +301,8 @@ internal sealed class MinifiedDiodeMapTests
         var feed = Spawn("PowerDiode_FeedNode", Origin + IntVec3.East)
             .GetComp<CompPowerDiodeFeed>();
 
-        Expect.AreEqual(PowerDiodeMod.Settings.MaxWattage, feed.TargetWatts);
-        Expect.AreEqual(PowerDiodeMod.Settings.MinReserveWattDays, feed.ReserveWattDays);
+        Expect.AreEqual(PowerDiodeMod.Settings.MaxWattage.Value, feed.TargetWatts);
+        Expect.AreEqual(PowerDiodeMod.Settings.MinReserveWattDays.Value, feed.ReserveWattDays);
         Expect.AreEqual(PowerDiodeOperatingMode.OneWayValve, feed.OperatingMode);
     }
 }

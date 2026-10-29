@@ -1,3 +1,5 @@
+using ilyvion.Laboratory.UI;
+
 namespace PowerDiode;
 
 [HotSwappable]
@@ -11,35 +13,28 @@ internal class Settings : ModSettings
     private const float WattageFieldCeiling = 1_000_000f;
     private const float ReserveWattDaysFieldCeiling = 1_000_000f;
 
-    public float MinWattage = DefaultMinWattage;
-    public float MaxWattage = DefaultMaxWattage;
-    public float MinReserveWattDays = DefaultMinReserveWattDays;
-    public float MaxReserveWattDays = DefaultMaxReserveWattDays;
+    public readonly NumericField<float> MinWattage = new(DefaultMinWattage);
+    public readonly NumericField<float> MaxWattage = new(DefaultMaxWattage);
+    public readonly NumericField<float> MinReserveWattDays = new(DefaultMinReserveWattDays);
+    public readonly NumericField<float> MaxReserveWattDays = new(DefaultMaxReserveWattDays);
     public bool ReserveIsPercentage;
-
-    // Widgets.TextFieldNumeric fills a null buffer from the field's current value, and otherwise
-    // shows the buffer as is, so these must be null whenever the values are (re)loaded.
-    internal static string? minWattageBuffer;
-    internal static string? maxWattageBuffer;
-    internal static string? minReserveWattDaysBuffer;
-    internal static string? maxReserveWattDaysBuffer;
 
     public override void ExposeData()
     {
         base.ExposeData();
-        Scribe_Values.Look(ref MinWattage, "minWattage", DefaultMinWattage);
-        Scribe_Values.Look(ref MaxWattage, "maxWattage", DefaultMaxWattage);
-        Scribe_Values.Look(ref MinReserveWattDays, "minReserveWattDays", DefaultMinReserveWattDays);
-        Scribe_Values.Look(ref MaxReserveWattDays, "maxReserveWattDays", DefaultMaxReserveWattDays);
+        Scribe_Values.Look(ref MinWattage.Value, "minWattage", DefaultMinWattage);
+        Scribe_Values.Look(ref MaxWattage.Value, "maxWattage", DefaultMaxWattage);
+        Scribe_Values.Look(
+            ref MinReserveWattDays.Value,
+            "minReserveWattDays",
+            DefaultMinReserveWattDays
+        );
+        Scribe_Values.Look(
+            ref MaxReserveWattDays.Value,
+            "maxReserveWattDays",
+            DefaultMaxReserveWattDays
+        );
         Scribe_Values.Look(ref ReserveIsPercentage, "reserveIsPercentage");
-
-        if (Scribe.mode == LoadSaveMode.LoadingVars)
-        {
-            minWattageBuffer = null;
-            maxWattageBuffer = null;
-            minReserveWattDaysBuffer = null;
-            maxReserveWattDaysBuffer = null;
-        }
     }
 
     public static void DoSettingsWindowContents(Rect inRect)
@@ -50,36 +45,32 @@ internal class Settings : ModSettings
         listing.verticalSpacing = 5f;
 
         _ = listing.Label("PowerDiode.Settings.WattageSectionLabel".Translate());
-        listing.TextFieldNumericLabeled(
+        settings.MinWattage.DrawLabeled(
+            listing,
             "PowerDiode.Settings.MinWattage".Translate(),
-            ref settings.MinWattage,
-            ref minWattageBuffer,
             0f,
-            settings.MaxWattage
+            settings.MaxWattage.Value
         );
-        listing.TextFieldNumericLabeled(
+        settings.MaxWattage.DrawLabeled(
+            listing,
             "PowerDiode.Settings.MaxWattage".Translate(),
-            ref settings.MaxWattage,
-            ref maxWattageBuffer,
-            settings.MinWattage,
+            settings.MinWattage.Value,
             WattageFieldCeiling
         );
 
         listing.Gap();
 
         _ = listing.Label("PowerDiode.Settings.ReserveSectionLabel".Translate());
-        listing.TextFieldNumericLabeled(
+        settings.MinReserveWattDays.DrawLabeled(
+            listing,
             "PowerDiode.Settings.MinReserveWattDays".Translate(),
-            ref settings.MinReserveWattDays,
-            ref minReserveWattDaysBuffer,
             0f,
-            settings.MaxReserveWattDays
+            settings.MaxReserveWattDays.Value
         );
-        listing.TextFieldNumericLabeled(
+        settings.MaxReserveWattDays.DrawLabeled(
+            listing,
             "PowerDiode.Settings.MaxReserveWattDays".Translate(),
-            ref settings.MaxReserveWattDays,
-            ref maxReserveWattDaysBuffer,
-            settings.MinReserveWattDays,
+            settings.MinReserveWattDays.Value,
             ReserveWattDaysFieldCeiling
         );
         listing.CheckboxLabeled(

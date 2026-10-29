@@ -6,8 +6,8 @@ internal class Gizmo_SetDiodeReserve : Gizmo_Slider
 
     private static bool IsPercentMode => PowerDiodeMod.Settings.ReserveIsPercentage;
 
-    private static float MinWattDays => PowerDiodeMod.Settings.MinReserveWattDays;
-    private static float MaxWattDays => PowerDiodeMod.Settings.MaxReserveWattDays;
+    private static float MinWattDays => PowerDiodeMod.Settings.MinReserveWattDays.Value;
+    private static float MaxWattDays => PowerDiodeMod.Settings.MaxReserveWattDays.Value;
 
     internal static bool IsShown =>
         IsPercentMode || DiodeSliderMath.HasRange(MinWattDays, MaxWattDays);

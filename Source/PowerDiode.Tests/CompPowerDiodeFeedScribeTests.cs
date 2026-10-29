@@ -30,14 +30,14 @@ internal sealed class CompPowerDiodeFeedScribeTests
     public static void TargetWattsSurvivesMaxWattageChangeBetweenSaveAndLoad()
     {
         var settings = PowerDiodeMod.Settings;
-        var originalMax = settings.MaxWattage;
+        var originalMax = settings.MaxWattage.Value;
         try
         {
-            settings.MaxWattage = 200f;
+            settings.MaxWattage.Value = 200f;
             var saveHarness = new FeedHarness { Comp = { TargetWatts = 200f } };
             using var memory = Save(saveHarness);
 
-            settings.MaxWattage = 500f;
+            settings.MaxWattage.Value = 500f;
 
             var loadHarness = new FeedHarness();
             Load(memory, loadHarness);
@@ -46,7 +46,7 @@ internal sealed class CompPowerDiodeFeedScribeTests
         }
         finally
         {
-            settings.MaxWattage = originalMax;
+            settings.MaxWattage.Value = originalMax;
         }
     }
 
@@ -54,14 +54,14 @@ internal sealed class CompPowerDiodeFeedScribeTests
     public static void ReserveWattDaysSurvivesMinReserveWattDaysChangeBetweenSaveAndLoad()
     {
         var settings = PowerDiodeMod.Settings;
-        var originalMin = settings.MinReserveWattDays;
+        var originalMin = settings.MinReserveWattDays.Value;
         try
         {
-            settings.MinReserveWattDays = 20f;
+            settings.MinReserveWattDays.Value = 20f;
             var saveHarness = new FeedHarness { Comp = { ReserveWattDays = 20f } };
             using var memory = Save(saveHarness);
 
-            settings.MinReserveWattDays = 50f;
+            settings.MinReserveWattDays.Value = 50f;
 
             var loadHarness = new FeedHarness();
             Load(memory, loadHarness);
@@ -70,7 +70,7 @@ internal sealed class CompPowerDiodeFeedScribeTests
         }
         finally
         {
-            settings.MinReserveWattDays = originalMin;
+            settings.MinReserveWattDays.Value = originalMin;
         }
     }
 

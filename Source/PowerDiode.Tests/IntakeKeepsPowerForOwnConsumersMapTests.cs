@@ -27,9 +27,9 @@ internal sealed class IntakeKeepsPowerForOwnConsumersMapTests
     {
         previousTimeSpeed = Find.TickManager.CurTimeSpeed;
         Find.TickManager.CurTimeSpeed = TimeSpeed.Paused;
-        previousMinWattage = PowerDiodeMod.Settings.MinWattage;
-        previousMaxWattage = PowerDiodeMod.Settings.MaxWattage;
-        previousMinReserveWattDays = PowerDiodeMod.Settings.MinReserveWattDays;
+        previousMinWattage = PowerDiodeMod.Settings.MinWattage.Value;
+        previousMaxWattage = PowerDiodeMod.Settings.MaxWattage.Value;
+        previousMinReserveWattDays = PowerDiodeMod.Settings.MinReserveWattDays.Value;
         previousReserveIsPercentage = PowerDiodeMod.Settings.ReserveIsPercentage;
     }
 
@@ -45,9 +45,9 @@ internal sealed class IntakeKeepsPowerForOwnConsumersMapTests
         }
         spawned.Clear();
         Find.TickManager.CurTimeSpeed = previousTimeSpeed;
-        PowerDiodeMod.Settings.MinWattage = previousMinWattage;
-        PowerDiodeMod.Settings.MaxWattage = previousMaxWattage;
-        PowerDiodeMod.Settings.MinReserveWattDays = previousMinReserveWattDays;
+        PowerDiodeMod.Settings.MinWattage.Value = previousMinWattage;
+        PowerDiodeMod.Settings.MaxWattage.Value = previousMaxWattage;
+        PowerDiodeMod.Settings.MinReserveWattDays.Value = previousMinReserveWattDays;
         PowerDiodeMod.Settings.ReserveIsPercentage = previousReserveIsPercentage;
     }
 
@@ -91,8 +91,8 @@ internal sealed class IntakeKeepsPowerForOwnConsumersMapTests
         lamp.PowerOn = false;
         Map.powerNetManager.UpdatePowerNetsAndConnections_First();
 
-        PowerDiodeMod.Settings.MinWattage = 0f;
-        PowerDiodeMod.Settings.MaxWattage = Settings.DefaultMaxWattage;
+        PowerDiodeMod.Settings.MinWattage.Value = 0f;
+        PowerDiodeMod.Settings.MaxWattage.Value = Settings.DefaultMaxWattage;
         feed.TargetWatts = Settings.DefaultMaxWattage;
 
         Expect.IsNotNull(feed.Partner);
@@ -180,7 +180,7 @@ internal sealed class IntakeKeepsPowerForOwnConsumersMapTests
             PowerDiodeOperatingMode mode
     )
     {
-        PowerDiodeMod.Settings.MinReserveWattDays = 0f;
+        PowerDiodeMod.Settings.MinReserveWattDays.Value = 0f;
         PowerDiodeMod.Settings.ReserveIsPercentage = false;
         var (_, lamp, feed) = SpawnScenario();
         var sourceBattery = Spawn<Building>("Battery", Origin + (IntVec3.South * 2))
@@ -218,7 +218,7 @@ internal sealed class IntakeKeepsPowerForOwnConsumersMapTests
     [Test]
     public IEnumerator IntakeLampDrawingMoreThanTheSurplusSwitchesOnOnceBatteryCharges()
     {
-        PowerDiodeMod.Settings.MinReserveWattDays = 0f;
+        PowerDiodeMod.Settings.MinReserveWattDays.Value = 0f;
         PowerDiodeMod.Settings.ReserveIsPercentage = false;
         var (generator, lamp, feed) = SpawnScenario();
         lamp.PowerOutput = -(generator.PowerOutput + 200f);

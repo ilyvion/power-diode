@@ -17,15 +17,15 @@ internal sealed class OperatingModeGizmoTests
     public void ApplySettings()
     {
         var settings = PowerDiodeMod.Settings;
-        originalMinWattage = settings.MinWattage;
-        originalMaxWattage = settings.MaxWattage;
-        originalMinReserve = settings.MinReserveWattDays;
-        originalMaxReserve = settings.MaxReserveWattDays;
+        originalMinWattage = settings.MinWattage.Value;
+        originalMaxWattage = settings.MaxWattage.Value;
+        originalMinReserve = settings.MinReserveWattDays.Value;
+        originalMaxReserve = settings.MaxReserveWattDays.Value;
         originalReserveIsPercentage = settings.ReserveIsPercentage;
-        settings.MinWattage = 0f;
-        settings.MaxWattage = 5000f;
-        settings.MinReserveWattDays = 10f;
-        settings.MaxReserveWattDays = 500f;
+        settings.MinWattage.Value = 0f;
+        settings.MaxWattage.Value = 5000f;
+        settings.MinReserveWattDays.Value = 10f;
+        settings.MaxReserveWattDays.Value = 500f;
         settings.ReserveIsPercentage = false;
     }
 
@@ -33,10 +33,10 @@ internal sealed class OperatingModeGizmoTests
     public void RestoreSettings()
     {
         var settings = PowerDiodeMod.Settings;
-        settings.MinWattage = originalMinWattage;
-        settings.MaxWattage = originalMaxWattage;
-        settings.MinReserveWattDays = originalMinReserve;
-        settings.MaxReserveWattDays = originalMaxReserve;
+        settings.MinWattage.Value = originalMinWattage;
+        settings.MaxWattage.Value = originalMaxWattage;
+        settings.MinReserveWattDays.Value = originalMinReserve;
+        settings.MaxReserveWattDays.Value = originalMaxReserve;
         settings.ReserveIsPercentage = originalReserveIsPercentage;
         _ = Find.WindowStack.TryRemove(typeof(FloatMenu), doCloseSound: false);
     }

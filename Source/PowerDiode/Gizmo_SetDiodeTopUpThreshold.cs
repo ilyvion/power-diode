@@ -1,6 +1,8 @@
+using ilyvion.Laboratory.UI;
+
 namespace PowerDiode;
 
-internal class Gizmo_SetDiodeTopUpThreshold : Gizmo_Slider
+internal class Gizmo_SetDiodeTopUpThreshold : ThingGizmoSlider
 {
     private readonly CompPowerDiodeFeed feed;
 
@@ -31,13 +33,10 @@ internal class Gizmo_SetDiodeTopUpThreshold : Gizmo_Slider
     }
 
     internal Gizmo_SetDiodeTopUpThreshold(CompPowerDiodeFeed feed)
+        : base(feed.parent)
     {
         this.feed = feed;
     }
 
     protected override string GetTooltip() => "PowerDiode.TopUpThresholdTooltip".Translate();
-
-    // See Gizmo_SetDiodeReserve.GetHashCode for why this override is needed.
-    public override int GetHashCode() =>
-        HashCode.Combine(typeof(Gizmo_SetDiodeTopUpThreshold), feed.parent.thingIDNumber);
 }

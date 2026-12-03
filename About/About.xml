@@ -26,6 +26,7 @@ Build a power diode intake on the network you want to draw from, and a power dio
         </li>
     </modDependencies>
     <loadAfter>
+        <li>ludeon.rimworld</li>
         <li>brrainz.harmony</li>
         <li>ilyvion.laboratory</li>
     </loadAfter>
